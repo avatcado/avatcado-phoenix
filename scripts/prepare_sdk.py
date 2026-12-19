@@ -12,7 +12,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 SDK = ROOT / ".build/sdk"
 VERSION = "0.1.0"
-SDK_REVISION = "05bb7335cb7d79dae9031139a658ad691c07d97c"
+SDK_REVISION = "e3079e9e333ad656b22051bbac3774bd211862b7"
 SDK_NAME = f"avatcado-{VERSION}.tar"
 SDK_SHA = "34b2a8df5f306c6755c4bf7e8a4bdbe0e72ce3d1ac5fb537dea68b7c3aab88a9"
 ORIGIN = "https://github.com/avatcado/avatcado-elixir"
