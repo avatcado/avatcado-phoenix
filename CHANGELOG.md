@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.1.0
+
 ### Added
 
 * Request-scoped client injection with runtime providers and test overrides.

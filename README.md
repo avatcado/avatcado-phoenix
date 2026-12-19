@@ -12,7 +12,7 @@ Add local VAT, GST and EORI checks to Ecto changesets. Request a remote registry
 
 The [sample application](examples/checkout) runs a supervised Phoenix endpoint, router, controllers and an embedded Ecto schema. It uses isolated test clients and synthetic signed callbacks. It opens no public listener and needs no credentials or database.
 
-Follow the [candidate setup](CONTRIBUTING.md#prepare-the-client) from a source checkout, then run the example.
+Follow the [local client setup](CONTRIBUTING.md#prepare-the-client) from a source checkout, then run the example.
 
 ```sh
 cd examples/checkout
@@ -33,7 +33,7 @@ The demo sends the same signed job twice and records one outcome. [The endpoint 
 
 ## Install
 
-The first Hex release is still a candidate. Until both packages have been verified on Hex, use the [local packaging instructions](CONTRIBUTING.md). Once released, add `{:avatcado_phoenix, "~> 0.1.0"}` to your dependencies and run `mix deps.get`. The package brings in `avatcado`, `ecto` and `plug`. Your application chooses the Phoenix version, server, JSON parser and database.
+Add `{:avatcado_phoenix, "~> 0.1.0"}` to your dependencies and run `mix deps.get`. The package brings in `avatcado`, `ecto` and `plug`. Your application chooses the Phoenix version, server, JSON parser and database.
 
 ## Supply a client at runtime
 
