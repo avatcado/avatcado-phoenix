@@ -111,7 +111,18 @@ def exercise(root):
         "Avatcado.Phoenix.Gateway.run!()", fail_closed=True)
 
 
+def check_plug_locks(manifest, locks):
+    pins = re.findall(r'^[ ]*\{:plug, "== (\d+\.\d+\.\d+)", override: true\},$', manifest, re.M)
+    require(len(pins) == 1, "Expected one exact Plug version in examples/checkout/mix.exs")
+    for line in ("1.7", "1.8"):
+        locked = re.findall(r'^  "plug": \{:hex, :plug, "([^"]+)",', locks.get(line, ""), re.M)
+        require(locked == pins, f"Plug differs in mix-{line}.lock. Run PHOENIX_LINE={line} mix deps.update plug")
+
+
 def verify(out):
+    app = ROOT / "examples/checkout"
+    check_plug_locks((app / "mix.exs").read_text(),
+                     {line: (app / f"mix-{line}.lock").read_text() for line in ("1.7", "1.8")})
     sdk_files = sdk_contents((SDK / SDK_NAME).read_bytes())
     for name, value in sdk_files.items():
         require((SDK / "avatcado" / name).read_bytes() == value, "SDK differs from the verified artifact")
