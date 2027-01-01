@@ -9,6 +9,18 @@ from verify_package import extract, validate_results
 
 
 class GatesTest(unittest.TestCase):
+    def test_checkout_plug_locks(self):
+        from verify_package import ROOT, check_plug_locks
+
+        app = ROOT / "examples/checkout"
+        manifest = (app / "mix.exs").read_text()
+        locks = {line: (app / f"mix-{line}.lock").read_text() for line in ("1.7", "1.8")}
+        check_plug_locks(manifest, locks)
+        for line in locks:
+            with self.subTest(line=line), self.assertRaisesRegex(ValueError, "mix-" + line):
+                stale = locks[line].replace(':plug, "', ':plug, "999.')
+                check_plug_locks(manifest, {**locks, line: stale})
+
     def test_partial_or_skipped_suite(self):
         for report in ("", "Result: 1 passed", "79 tests, 0 failures, 1 skipped"):
             with self.assertRaises(ValueError):

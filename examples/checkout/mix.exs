@@ -23,7 +23,7 @@ defmodule Checkout.MixProject do
         {:avatcado, "== 0.1.0", path: "../../.build/sdk/avatcado", override: true},
         {:phoenix, "== " <> phoenix},
         {:ecto, "== " <> ecto, override: true},
-        {:plug, "== 1.20.6", override: true},
+        {:plug, "== 1.21.0", override: true},
         {:bandit, "~> 1.16.0"},
         {:jason, "~> 1.4.5"}
       ]

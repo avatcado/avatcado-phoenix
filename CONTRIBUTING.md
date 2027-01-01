@@ -21,6 +21,18 @@ The script checks the approved revision, GitHub origin and HEAD before invoking 
 
 After the public SDK is independently verified, clear the revision variable and run `python3 scripts/prepare_sdk.py` to fetch the exact stable release from Hex. Both modes require the reviewed package digest. Missing packages, unexpected versions, prereleases and mismatched contents stop verification. Preparation creates `.build/sdk`. Use a fresh checkout for a new SDK revision and update the approved revision, version, digest, requirements and test matrix together.
 
+## Updating Plug
+
+The checkout example pins Plug in two independent lockfiles. After changing the exact version in `examples/checkout/mix.exs`, prepare the client and run the following from the repository root.
+
+```sh
+(cd examples/checkout && MIX_ENV=test PHOENIX_LINE=1.7 mix deps.update plug)
+(cd examples/checkout && MIX_ENV=test PHOENIX_LINE=1.8 mix deps.update plug)
+python3 -B scripts/test_gates.py
+```
+
+Review both lockfile diffs and run the locked checks below with each Phoenix line.
+
 ## Develop and test
 
 Write a failing test before implementing a change. Include both local and remote behavior, invalid inputs, redaction and outages. Preserve Ecto metadata and returned error distinctions. Check the [compatibility policy](README.md#compatibility), public typespecs and examples when changing the API.
